@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Smart Classroom Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Admin Panel</h1>
+            <p class="subtitle">Manage Timetable Data and Generation</p>
+        </header>
+
+        <div class="card">
+            <h2>Data Management</h2>
+            
+            <div class="section">
+                <h3>Import Excel Data</h3>
+                <p>Import master data from Excel file to database</p>
+                <button class="btn btn-primary" onclick="importData()">Import Excel Data</button>
+                <div id="import-status" class="status"></div>
+            </div>
+
+            <div class="section">
+                <h3>View Database Records</h3>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="loadDepartments()">Departments</button>
+                    <button class="btn btn-secondary" onclick="loadCourses()">Courses</button>
+                    <button class="btn btn-secondary" onclick="loadFaculty()">Faculty</button>
+                    <button class="btn btn-secondary" onclick="loadBatches()">Batches</button>
+                    <button class="btn btn-secondary" onclick="loadRooms()">Rooms</button>
+                    <button class="btn btn-secondary" onclick="loadTimeSlots()">Time Slots</button>
+                </div>
+                <div id="data-display" class="data-display"></div>
+            </div>
+
+            <div class="section">
+                <h3>Generate Timetable</h3>
+                <div class="form-group">
+                    <label for="semester">Semester:</label>
+                    <input type="number" id="semester" min="1" max="8" placeholder="Leave empty for all">
+                </div>
+                <div class="form-group">
+                    <label for="dept-id">Department ID:</label>
+                    <input type="text" id="dept-id" placeholder="Leave empty for all">
+                </div>
+                <button class="btn btn-success" onclick="generateTimetable()">Generate Timetable</button>
+                <div id="generate-status" class="status"></div>
+            </div>
+
+            <div class="section">
+                <h3>View Generated Timetable</h3>
+                <div class="form-group">
+                    <label for="filter-semester">Filter by Semester:</label>
+                    <input type="number" id="filter-semester" min="1" max="8" placeholder="Leave empty for all">
+                </div>
+                <div class="form-group">
+                    <label for="filter-dept">Filter by Department:</label>
+                    <input type="text" id="filter-dept" placeholder="Leave empty for all">
+                </div>
+                <button class="btn btn-info" onclick="loadTimetable()">Load Timetable</button>
+                <div id="timetable-display" class="timetable-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

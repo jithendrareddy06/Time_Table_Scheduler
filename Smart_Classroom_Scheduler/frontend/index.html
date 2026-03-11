@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏫 Smart Classroom Scheduler</h1>
+            <p class="subtitle">Automated Timetable Generation System</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('home')">Home</button>
+            <button class="tab-btn" onclick="showTab('admin')">Admin Panel</button>
+            <button class="tab-btn" onclick="showTab('timetable')">📅 Timetable</button>
+        </nav>
+
+        <div id="home-tab" class="tab-content active">
+            <div class="card">
+                <h2>Welcome to Smart Classroom Scheduler</h2>
+                <p>This system helps automate the process of creating conflict-free timetables for university classrooms.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <h3>📊 Data Management</h3>
+                        <p>Import data from Excel files and manage departments, courses, faculty, and rooms.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🤖 Automated Scheduling</h3>
+                        <p>Generate conflict-free timetables using intelligent rule-based algorithms.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>✅ Constraint Handling</h3>
+                        <p>Respects faculty availability, room capacity, and workload constraints.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-tab" class="tab-content">
+            <div class="card">
+                <h2>Admin Panel</h2>
+                
+                <div class="section">
+                    <h3>Data Import</h3>
+                    <button class="btn btn-primary" onclick="importData()">Import Excel Data</button>
+                    <div id="import-status" class="status"></div>
+                </div>
+
+                <div class="section">
+                    <h3>View Data</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="loadDepartments()">View Departments</button>
+                        <button class="btn btn-secondary" onclick="loadCourses()">View Courses</button>
+                        <button class="btn btn-secondary" onclick="loadFaculty()">View Faculty</button>
+                        <button class="btn btn-secondary" onclick="loadBatches()">View Batches</button>
+                        <button class="btn btn-secondary" onclick="loadRooms()">View Rooms</button>
+                    </div>
+                    <div id="data-display" class="data-display"></div>
+                </div>
+
+                <div class="section">
+                    <h3>Timetable Generation</h3>
+                    <div class="form-group">
+                        <label for="semester">Semester (optional):</label>
+                        <input type="number" id="semester" min="1" max="8" placeholder="e.g., 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="dept-id">Department ID (optional):</label>
+                        <input type="text" id="dept-id" placeholder="e.g., CSE">
+                    </div>
+                    <button class="btn btn-success" onclick="generateTimetable()">Generate Timetable</button>
+                    <div id="generate-status" class="status"></div>
+                </div>
+
+                <div class="section">
+                    <h3>View Timetable</h3>
+                    <button class="btn btn-info" onclick="loadTimetable()">Load Timetable</button>
+                    <div id="timetable-display" class="timetable-display"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="timetable-tab" class="tab-content">
+            <div class="card">
+                <h2>📅 Generated Timetable</h2>
+                
+                <div class="section">
+                    <h3>Filter Timetable</h3>
+                    <div class="form-group">
+                        <label for="timetable-semester">Semester:</label>
+                        <input type="number" id="timetable-semester" min="1" max="8" placeholder="All semesters">
+                    </div>
+                    <div class="form-group">
+                        <label for="timetable-dept">Department ID:</label>
+                        <input type="text" id="timetable-dept" placeholder="All departments">
+                    </div>
+                    <div class="form-group">
+                        <label for="timetable-batch">Batch ID:</label>
+                        <input type="text" id="timetable-batch" placeholder="All batches">
+                    </div>
+                    <button class="btn btn-primary" onclick="loadTimetableFromTab()">Load Timetable</button>
+                    <button class="btn btn-secondary" onclick="loadTimetableFromTab(true)">Refresh</button>
+                </div>
+
+                <div class="section">
+                    <div id="timetable-display-main" class="timetable-display"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
